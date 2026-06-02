@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftShop | Modern eCommerce</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="images.png"
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-bolt text-indigo-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-gray-800 tracking-wide">SwiftShop</span>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                    <a href="#" class="hover:text-indigo-600 transition">Home</a>
+                    <a href="#shop" class="hover:text-indigo-600 transition">Shop</a>
+                    <a href="#" class="hover:text-indigo-600 transition">Categories</a>
+                    <a href="#" class="hover:text-indigo-600 transition">Contact</a>
+                </div>
+
+                <!-- Icons (Search, Profile, Cart) -->
+                <div class="flex items-center space-x-6 text-gray-700">
+                    <button class="hover:text-indigo-600 transition"><i class="fa-solid fa-magnifying-glass text-lg"></i></button>
+                    <button class="hover:text-indigo-600 transition"><i class="fa-regular fa-user text-lg"></i></button>
+                    
+                    <!-- Cart Icon with Badge -->
+                    <button class="relative hover:text-indigo-600 transition">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="bg-gradient-to-r top-0 bg-indigo-50 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-xl space-y-6 text-center md:text-left">
+                <span class="text-indigo-600 font-semibold tracking-wider uppercase text-sm">New Season Arrivals</span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 leading-tight">Elevate Your Everyday Style</h1>
+                <p class="text-gray-600 text-lg">Discover the latest trends in minimalist fashion and lifestyle tech, crafted for comfort and built to last.</p>
+                <div class="pt-2">
+                    <a href="#shop" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3.5 rounded-lg shadow-lg hover:shadow-xl transition-all inline-block">Shop Collection <i class="fa-solid fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 max-w-md">
+                <!-- High quality placeholder image -->
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=600&q=80" alt="Hero Fashion" class="rounded-2xl shadow-2xl w-full object-cover h-[400px]">
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN SHOP SECTION -->
+    <main id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900">Trending Products</h2>
+                <p class="text-gray-500 mt-1">Our most popular items this week</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="border border-gray-300 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-100 transition">Filter</button>
+                <button class="border border-gray-300 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-100 transition">Sort By</button>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            
+            <!-- Product 1 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="relative overflow-hidden bg-gray-200 h-72">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="Minimalist Watch" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded">Sale</span>
+                </div>
+                <div class="p-5 space-y-2">
+                    <span class="text-xs text-gray-400 uppercase tracking-wider">Accessories</span>
+                    <h3 class="font-semibold text-gray-800 hover:text-indigo-600 transition cursor-pointer">Chrono Minimalist Watch</h3>
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-lg font-bold text-gray-900">$149.00</span>
+                            <span class="text-sm text-gray-400 line-through">$199.00</span>
+                        </div>
+                        <button onclick="addToCart()" class="bg-gray-900 hover:bg-indigo-600 text-white p-2.5 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="relative overflow-hidden bg-gray-200 h-72">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="Wireless Headphones" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="p-5 space-y-2">
+                    <span class="text-xs text-gray-400 uppercase tracking-wider">Electronics</span>
+                    <h3 class="font-semibold text-gray-800 hover:text-indigo-600 transition cursor-pointer">Pro Wireless Headphones</h3>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-lg font-bold text-gray-900">$299.00</span>
+                        <button onclick="addToCart()" class="bg-gray-900 hover:bg-indigo-600 text-white p-2.5 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="relative overflow-hidden bg-gray-200 h-72">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="Running Shoes" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <span class="absolute top-3 left-3 bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded">New</span>
+                </div>
+                <div class="p-5 space-y-2">
+                    <span class="text-xs text-gray-400 uppercase tracking-wider">Footwear</span>
+                    <h3 class="font-semibold text-gray-800 hover:text-indigo-600 transition cursor-pointer">Aero Air Running Shoes</h3>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-lg font-bold text-gray-900">$85.00</span>
+                        <button onclick="addToCart()" class="bg-gray-900 hover:bg-indigo-600 text-white p-2.5 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden group hover:shadow-md transition">
+                <div class="relative overflow-hidden bg-gray-200 h-72">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="Classic Backpack" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+                <div class="p-5 space-y-2">
+                    <span class="text-xs text-gray-400 uppercase tracking-wider">Travel</span>
+                    <h3 class="font-semibold text-gray-800 hover:text-indigo-600 transition cursor-pointer">Urban Commuter Backpack</h3>
+                    <div class="flex items-center justify-between pt-2">
+                        <span class="text-lg font-bold text-gray-900">$120.00</span>
+                        <button onclick="addToCart()" class="bg-gray-900 hover:bg-indigo-600 text-white p-2.5 rounded-lg transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-12 mt-20 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 text-white font-bold text-xl">
+                    <i class="fa-solid fa-bolt text-indigo-500"></i> SwiftShop
+                </div>
+                <p class="text-sm">Your modern hub for elite products. Delivering high-quality items straight to your doorstep.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-white font-semibold">Customer Service</h4>
+                <ul class="text-sm space-y-1">
+                    <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Shipping & Returns</a></li>
+                    <li><a href="#" class="hover:text-white transition">FAQs</a></li>
+                </ul>
+            </div>
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold">Join Our Newsletter</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Enter email" class="bg-gray-800 text-white px-4 py-2 rounded-l-md focus:outline-none w-full text-sm">
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded-r-md text-sm font-semibold hover:bg-indigo-700 transition">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-xs mt-12 border-t border-gray-800 pt-6">
+            &copy; 2026 SwiftShop. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+        }
+    </script>
+</body>
+</html>
